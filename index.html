@@ -9,85 +9,130 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Yeseva+One&display=swap">
 <style>
-:root{color-scheme:light;--k:#14110F;--p:#E3CABF;--l:#F6EEEA;--b:#A81E45;--w:#fff;--g:#5E514B}
+:root{color-scheme:light;--k:#14110F;--p:#E3CABF;--l:#F6EEEA;--b:#A81E45;--w:#fff;--g:#5E514B;--sat:linear-gradient(100deg,#d9a38c,#fbe9df 45%,#e3b7a3 60%,#c98a72)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--l);color:var(--k);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(34px,5vw,54px)}h3{font-size:24px;line-height:1.15}p{margin:0;max-width:62ch}
+body{margin:0;background:var(--l);color:var(--k);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5.4vw,66px)}h3{font-size:24px;line-height:1.15}p{margin:0;max-width:60ch}
 img{display:block;width:100%;object-fit:cover}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 a{color:inherit}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--b);outline-offset:3px}
-.in{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
-.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:0;border-radius:99px;background:var(--b);color:#fff;font-weight:600;text-decoration:none;transition:background .2s,transform .2s}
-.bt:hover{background:#8b1537}.bt:active{transform:scale(.97)}.bt:disabled{background:#b9aaa3;cursor:not-allowed}
+.in{max-width:1280px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+.bt{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:0;border-radius:99px;background:var(--b);color:#fff;font-weight:600;text-decoration:none;transition:background .2s,transform .2s}
+.bt::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#0000 35%,#fff8 50%,#0000 65%);transform:translateX(-110%)}
+.bt:hover::after{transform:translateX(110%);transition:transform .7s}
+.bt:hover{background:#8b1537}.bt:active{transform:scale(.97)}
 .bt.o{background:none;border:2px solid currentColor;color:inherit}.bt.o:hover{background:#0001}
+.bt.s{background:var(--sat);color:var(--k)}
+.se{padding-block:clamp(72px,10vw,136px)}
 .leo{height:64px;background:var(--p) url(img/leo.svg) center/900px}
-.an .r{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-.an .r.v{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.an .r{opacity:1;transform:none}}
+/* las fotos se descubren como una pincelada */
+.an .w{clip-path:polygon(0 0,0 0,-20% 100%,-20% 100%)}.an .w.v{clip-path:polygon(0 0,125% 0,105% 100%,-20% 100%);transition:clip-path 1.1s cubic-bezier(.6,0,.2,1) var(--d,0s)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.an .w{clip-path:none}}
 </style>
 </head>
 <body>
 <style>
 .demo{background:var(--p);font-size:14px;text-align:center;padding:7px 16px}.demo p{max-width:none}
-nav{position:sticky;top:0;z-index:9;background:var(--k);color:#fff}
-nav .in{display:flex;align-items:center;gap:26px;min-height:64px}
-nav a{text-decoration:none;font-weight:500;padding-block:10px}nav a:not(.bt):hover{color:var(--p)}
-nav a{white-space:nowrap}nav .m{font:22px "Yeseva One",serif;margin-right:auto}nav .bt{padding:8px 20px;min-height:44px}
-@media(max-width:760px){nav .s{display:none}nav .in{gap:14px}nav .m{font-size:17px}nav .bt{padding:8px 16px}}
+#pg{position:fixed;inset:0 auto auto 0;height:3px;width:100%;background:var(--sat);transform:scaleX(0);transform-origin:0 0;z-index:12}
+nav{position:sticky;top:0;z-index:9;color:#fff;margin-bottom:-76px;transition:background .3s,color .3s}
+nav.so{background:var(--l);color:var(--k);box-shadow:0 1px 0 #14110f1f}
+nav .in{display:flex;align-items:center;gap:30px;height:76px}
+nav a{text-decoration:none;font-weight:500;white-space:nowrap}nav .m{font:23px "Yeseva One",serif;margin-right:auto}
+nav .s{padding-block:10px;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/0 2px no-repeat;transition:background-size .3s}nav .s:hover{background-size:100% 2px}
+nav .bt{min-height:46px;padding:8px 22px}
+#mb{display:none;width:46px;height:46px;border:0;background:none;padding:0}#mb i{display:block;width:26px;height:2px;margin:7px auto;background:currentColor;transition:transform .25s}#mb[aria-expanded=true] i:first-child{transform:translateY(4.5px) rotate(45deg)}#mb[aria-expanded=true] i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+@media(max-width:900px){#mb{display:block}nav .in{gap:10px;height:68px}nav{margin-bottom:-68px}nav .m{font-size:18px}nav .bt{padding:8px 18px}
+#ls{position:absolute;inset:100% 0 auto;display:none;background:var(--l);color:var(--k);padding:12px 16px 24px;box-shadow:0 20px 30px #14110f22}#ls.on{display:grid}#ls a{font:28px "Yeseva One",serif;padding:10px 0}}
+@media(min-width:901px){#ls{display:flex;gap:28px}}
 </style>
-<div class="demo"><p>Demostración: los horarios, los turnos ocupados y las citas de la agenda son de ejemplo.</p></div>
-<nav><div class="in"><a class="m" href="#inicio">Inguebor Jiménez</a><a class="s" href="#servicios">Servicios</a><a class="s" href="#trabajos">Trabajos</a><a href="#agenda">Agenda</a><a class="bt" href="#reservar">Reservar</a></div></nav>
+<div id="pg"></div>
+<div class="demo"><p>Demostración con horarios y citas de ejemplo. <a href="#agenda">Ver la agenda de Inguebor</a></p></div>
+<nav id="nav"><div class="in"><a class="m" href="#inicio">Inguebor Jiménez</a><div id="ls"><a class="s" href="#novias">Novias</a><a class="s" href="#servicios">Servicios</a><a class="s" href="#trabajos">Galería</a><a class="s" href="#sobremi">Sobre mí</a><a class="s" href="#preguntas">Preguntas</a></div><a class="bt" href="#reservar">Reservar</a><button id="mb" aria-label="Menú" aria-expanded="false" aria-controls="ls"><i></i><i></i></button></div></nav>
 
 <main id="web">
 <style>
-.he{background:var(--k);color:#fff;overflow:hidden}
-.he .in{position:relative;min-height:min(780px,calc(100svh - 100px));display:grid;align-items:center}
-.he .t{position:relative;z-index:2;width:min(560px,46%);padding-block:56px}
-.he h1{font-size:clamp(54px,8.6vw,122px);line-height:.94}
-.he h1 span{display:block;overflow:hidden;padding-bottom:.1em}.he h1 i{display:block;font-style:normal;animation:up 1s cubic-bezier(.2,.8,.2,1) both}.he h1 span+span i{animation-delay:.14s}
-@keyframes up{from{transform:translateY(110%)}}
-.he p{font-size:20px;line-height:1.45;color:var(--p);margin:20px 0 28px;max-width:30ch}
-.fo{position:absolute;right:0;bottom:0;height:100%;aspect-ratio:1;max-width:66%;--x:24%;--y:22%;-webkit-mask:linear-gradient(90deg,#0000,#000 24%,#000 93%,#0000);mask:linear-gradient(90deg,#0000,#000 24%,#000 93%,#0000)}
-.fo img{position:absolute;inset:0;height:100%;object-position:50% 100%}
-.fo img:first-child{filter:brightness(.72)}
-.fo img+img{-webkit-mask:radial-gradient(circle at var(--x) var(--y),#000 22%,#0000 66%);mask:radial-gradient(circle at var(--x) var(--y),#000 22%,#0000 66%)}
-.li{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;align-items:center;font-size:15px}
-.li b{width:100%;font-weight:600}.li button{min-height:44px;padding:6px 16px;border:1px solid var(--p);border-radius:99px;background:#14110Faa;color:#fff;font-weight:500}.li button:hover{background:var(--p);color:var(--k)}
-@media(max-width:760px){.he .in{min-height:0;display:block;padding-bottom:0}.he .t{width:auto;padding:40px 0 0}.fo{position:relative;max-width:none;height:auto;width:calc(100% + 32px);margin:-24px -16px 0;-webkit-mask:linear-gradient(#0000,#000 22%);mask:linear-gradient(#0000,#000 22%)}}
+.he{position:relative;height:calc(100svh - 38px);min-height:620px;max-height:1000px;background:var(--k);color:#fff;overflow:hidden}
+.ps{position:absolute;inset:0 0 0 43%;display:flex;gap:3px}
+.ps button{position:relative;flex:1 1 0;border:0;padding:0;background:var(--k);overflow:hidden;transition:flex-grow 1.1s cubic-bezier(.6,0,.15,1)}
+.ps button.on{flex-grow:3.4}
+.ps img{position:absolute;inset:0;height:100%;filter:brightness(.62);transition:filter 1.1s,transform 7s linear}.ps .on img{filter:none;transform:scale(1.07)}
+.ps span{position:absolute;left:14px;bottom:26px;font-weight:600;writing-mode:vertical-rl;transform:rotate(180deg);color:var(--p)}.ps span{transition:opacity .5s}.ps .on span{opacity:0}
+.he::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#14110f99,#0000 22%),linear-gradient(90deg,#14110f 43%,#14110f8c 47%,#0000 56%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.ht{position:absolute;z-index:3;inset:auto 0 clamp(36px,7vh,76px);pointer-events:none}.ht>div>*{pointer-events:auto}
+.he h1{font-size:clamp(56px,9.4vw,140px);line-height:.92;width:fit-content;background:linear-gradient(105deg,#fff 42%,#f0b9a0 48%,#fff 52%,#fff) 100% 0/320% 100%;-webkit-background-clip:text;background-clip:text;color:#0000;padding-bottom:.1em;animation:sh 2.6s .5s cubic-bezier(.5,0,.2,1) both}
+@keyframes sh{from{background-position:100% 0}to{background-position:0 0}}
+.ht p{font-size:clamp(19px,2vw,24px);line-height:1.4;margin:14px 0 26px;max-width:28ch;text-wrap:balance}
+.bs{display:flex;gap:12px;flex-wrap:wrap}
+#pz{position:absolute;z-index:4;right:clamp(16px,4vw,40px);top:92px;width:44px;height:44px;border-radius:50%;border:1.5px solid #fff9;background:#14110f66;color:#fff;font-size:13px;padding:0}
+@media(max-width:760px){.ps{left:0}.he{height:calc(100svh - 54px);min-height:560px}.ps button{position:absolute;inset:0;opacity:0;transition:opacity 1.2s;pointer-events:none}.ps .on{opacity:1}.ps span{display:none}.he::after{background:linear-gradient(#14110f99,#0000 24%),linear-gradient(#0000 34%,#14110fe0 70%)}#pz{top:84px}}
+.ma{background:var(--b);color:#fff;overflow:hidden;padding-block:20px;white-space:nowrap}.ma div{display:flex;width:max-content;animation:mq 38s linear infinite}.ma span{font:clamp(20px,2.4vw,30px) "Yeseva One",serif;padding-inline:28px;display:flex;align-items:center;gap:56px}.ma span::after,.st{content:"";width:18px;height:18px;background:var(--p);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+@keyframes mq{to{transform:translateX(-50%)}}.ma:hover div{animation-play-state:paused}
 </style>
-<header class="he" id="inicio"><div class="in">
-<div class="t"><h1><span><i>Inguebor</i></span><span><i>Jiménez</i></span></h1>
-<p>Maquilladora profesional en Piura. Elige tu fecha y yo me encargo de que brilles.</p>
-<a class="bt" href="#reservar">Ver fechas libres</a>
-<div class="li" id="sab"></div></div>
-<div class="fo" id="foto"><img src="img/hero.jpg" alt="Inguebor Jiménez maquillando a una modelo"><img src="img/hero.jpg" alt=""></div>
-</div></header>
+<header class="he" id="inicio"><div class="ps" id="ps"></div><canvas id="gl" aria-hidden="true"></canvas>
+<div class="ht"><div class="in"><h1>Inguebor<br>Jiménez</h1><p>Maquilladora de novias y eventos en Piura</p><div class="bs"><a class="bt s" href="#reservar">Ver fechas libres</a><a class="bt o" href="#trabajos">Ver mi trabajo</a></div></div></div>
+<button id="pz" aria-label="Pausar fotos">❚❚</button></header>
+<div class="ma" aria-label="Certificada en Perú, Brasil y Bolivia. Maquillaje y peinado, a domicilio y en la playa."><div aria-hidden="true" id="mq"></div></div>
+
+<style>
+.nv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.nv .f{position:sticky;top:100px;display:grid;grid-template-columns:3fr 2fr;gap:14px;align-items:end}.nv .f img{border-radius:4px;aspect-ratio:3/4}.nv .f img+img{aspect-ratio:3/4.4;margin-bottom:-48px}
+.nv>div>p{font-size:20px;margin:22px 0 20px}
+.pk{border-top:1.5px solid var(--k);padding:28px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center}.pk h3{font-size:clamp(28px,3vw,38px)}.pk p{grid-column:1;color:var(--g)}.pk .bt{grid-area:1/2/3/3}
+.pl{background:var(--k);color:#fff;border-radius:4px;padding:30px 32px;margin-top:4px;position:relative;overflow:hidden}.pl p{color:var(--p);margin:8px 0 18px}
+@media(max-width:860px){.nv{grid-template-columns:minmax(0,1fr)}.nv .f{position:static;margin-bottom:40px}}@media(max-width:480px){.pk{grid-template-columns:minmax(0,1fr)}.pk .bt{grid-area:auto;justify-self:start;margin-top:8px}}
+</style>
+<section class="se" id="novias"><div class="in nv"><div class="f"><img class="w" src="img/playa.jpg" alt="Inguebor retocando a una novia en la playa"><img class="w" style="--d:.2s" src="img/labios.jpg" alt="Novia sonriente con labios rojos"></div>
+<div><h2>Tu boda, de principio a fin</h2><p>Siempre es un placer ser parte de una linda historia de amor. Te acompaño antes, durante y con los tuyos.</p>
+<div class="pk"><h3>Preboda</h3><p>Maquillaje y peinado para tu sesión de fotos previa.</p><button class="bt o" data-r="novia">Reservar</button></div>
+<div class="pk"><h3>Boda</h3><p>Maquillaje y peinado para el gran día.</p><button class="bt" data-r="novia">Reservar</button></div>
+<div class="pk"><h3>Familia</h3><p>Maquillaje y peinado social para tu mamá y tu suegra.</p><button class="bt o" data-r="social">Reservar</button></div>
+<div class="pl"><h3>¿Te casas en la playa?</h3><p>Viajo contigo. He acompañado a novias en Zorritos y en las playas de Piura, con un maquillaje pensado para durar.</p><a class="bt s" href="https://wa.me/51981513669?text=Hola%20Inguebor%2C%20me%20caso%20en%20la%20playa%20y%20quiero%20consultarte">Consultar por WhatsApp</a></div></div></div></section>
+
+<style>
+.sr{background:var(--k);color:#fff}.sr .in>p{margin-top:16px;color:var(--p);font-size:19px}
+.sv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:48px}
+.sv button{grid-column:span 2;position:relative;padding:0;border:0;border-radius:4px;overflow:hidden;text-align:left;color:#fff;background:#000;height:440px}.sv button:nth-child(-n+2){grid-column:span 3;height:520px}
+.sv img{height:100%;transition:transform 1s cubic-bezier(.2,.7,.2,1)}.sv button:hover img{transform:scale(1.06)}
+.sv button::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#0000 38%,#fbe9df66 50%,#0000 62%);transform:translateX(-120%)}.sv button:hover::after{transform:translateX(120%);transition:transform 1s}
+.sv div{position:absolute;inset:auto 0 0;padding:110px 26px 24px;background:linear-gradient(#0000,#14110fe8 60%)}
+.sv h3{font-size:clamp(26px,3vw,38px)}.sv p{font-size:17px;line-height:1.45;margin:8px 0 12px}.sv em{font-style:normal;font-weight:600;color:var(--p);text-decoration:underline;text-underline-offset:5px}
+@media(max-width:860px){.sv button,.sv button:nth-child(-n+2){grid-column:span 3;height:400px}.sv button:last-child{grid-column:1/-1}}@media(max-width:560px){.sv button,.sv button:nth-child(-n+2){grid-column:1/-1;height:380px}}
+</style>
+<section class="se sr" id="servicios"><div class="in"><h2>Para cada gran noche</h2><p>Maquillaje y peinado, en tu casa o donde sea tu evento. Toca el tuyo y mira qué días tengo libres.</p><div class="sv" id="sv"></div></div></section>
+
+<style>
+.no{height:240vh;background:var(--k);color:#fff}.no>div{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;align-items:center}
+.no .al{position:absolute;inset:0;background:linear-gradient(#14110f00,#a81e45 62%,#e0917c);opacity:var(--q,0)}
+.no .in{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.no time{display:block;font:clamp(60px,11vw,176px)/.95 "Yeseva One",serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.no h2{margin-top:20px;font-size:clamp(28px,3.8vw,50px)}.no p{margin-top:20px;font-size:clamp(18px,1.7vw,21px)}
+.no img{height:min(66vh,600px);border-radius:4px;object-position:50% 20%}
+@media(max-width:760px){.no .in{grid-template-columns:minmax(0,1fr)}.no img{height:34vh;object-position:50% 24%;order:-1}}
+@media(prefers-reduced-motion:reduce){.no{height:auto}}
+</style>
+<section class="no" id="noche"><div><div class="al"></div><div class="in"><div><time id="rl">5:00 a. m.</time><h2>Bailan toda la noche y el maquillaje sigue ahí</h2><p>“¡No llovió! ¡Decretamos muy bien! Hasta las 5 a. m. Y el maquillaje, intacto.”<br>Mensaje de una clienta</p></div><img src="img/clienta.jpg" alt="Clienta sonriente con aretes dorados"></div></div></section>
+
+<style>
+.gh{display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between}
+.fi{display:flex;flex-wrap:wrap;gap:8px}.fi button{min-height:46px;padding:8px 20px;border-radius:99px;border:1.5px solid var(--k);background:none;font-weight:500}.fi [aria-pressed=true]{background:var(--k);color:#fff}
+.ga{columns:4;column-gap:14px;margin-top:44px}.ga button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:none;border-radius:4px;overflow:hidden;position:relative;break-inside:avoid;text-align:left}
+.ga img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.ga button:hover img{transform:scale(1.05)}
+.ga span{position:absolute;inset:auto 0 0;padding:48px 16px 14px;color:#fff;font-weight:600;line-height:1.3;background:linear-gradient(#0000,#14110fd9);opacity:0;transition:opacity .3s}.ga button:hover span,.ga button:focus-visible span{opacity:1}
+@media(max-width:1000px){.ga{columns:3}}@media(max-width:640px){.ga{columns:2;column-gap:10px}.ga button{margin-bottom:10px}}@media(hover:none){.ga span{opacity:1;font-size:14px;padding:36px 10px 10px}}
+dialog{border:0;padding:0;margin:auto;background:none;color:#fff;max-width:min(94vw,900px);max-height:94svh;overflow:visible}dialog::backdrop{background:#14110ff0}
+dialog img{width:auto;max-width:min(94vw,860px);max-height:76svh;margin:auto;border-radius:4px;object-fit:contain}dialog>div{display:flex;align-items:center;gap:10px;margin-top:14px}dialog p{flex:1;font-weight:600}dialog button{width:48px;height:48px;border-radius:50%;border:1.5px solid #fff;background:none;font-size:20px;color:#fff}
+</style>
+<section class="se" id="trabajos"><div class="in"><div class="gh"><h2>Rostros que he tenido el gusto de maquillar</h2><div class="fi" id="fi"></div></div><div class="ga" id="ga"></div></div></section>
+<dialog id="lb" aria-label="Foto ampliada"><img id="li" src="img/novia.jpg" alt=""><div><p id="lp"></p><button id="l0" aria-label="Anterior">←</button><button id="l1" aria-label="Siguiente">→</button><button id="lx" aria-label="Cerrar">✕</button></div></dialog>
 <div class="leo"></div>
 
 <style>
-.se{padding-block:clamp(64px,9vw,112px)}.se .in>p{margin-top:16px}
-.sv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
-.sv button{position:relative;padding:0;border:0;border-radius:6px;overflow:hidden;text-align:left;color:#fff;background:var(--k);aspect-ratio:4/5}
-.sv img{height:100%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}.sv button:hover img{transform:scale(1.06)}
-.sv div{position:absolute;inset:auto 0 0;padding:90px 22px 20px;background:linear-gradient(#0000,#14110Fee 55%)}
-.sv h3{font-size:28px}.sv p{font-size:16px;line-height:1.4;margin:6px 0 10px}.sv em{font-style:normal;font-weight:600;color:var(--p)}
-@media(max-width:900px){.sv{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.sv{grid-template-columns:minmax(0,1fr);gap:14px}.sv button{aspect-ratio:1}}
-</style>
-<section class="se" id="servicios"><div class="in"><h2 class="r">Lo que hago por ti</h2><p class="r">Maquillaje y peinado, en tu casa o donde sea tu evento. Toca el tuyo para ver qué días tengo libres.</p><div class="sv" id="sv"></div></div></section>
-
-<style>
-.tr{background:var(--k);color:#fff;overflow:hidden}.tr .c{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.tr .fl{display:flex;gap:10px}.tr .fl button{width:48px;height:48px;border-radius:50%;border:2px solid var(--p);background:none;color:var(--p);font-size:20px}.tr .fl button:hover{background:var(--p);color:var(--k)}
-.ca{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;padding-inline:max(16px,calc((100vw - 1160px)/2));scroll-padding-inline:max(16px,calc((100vw - 1160px)/2));scrollbar-width:none}
-.ca figure{flex:none;width:min(78vw,380px);margin:0;scroll-snap-align:start}.ca img{height:min(100vw,480px);border-radius:6px}.ca figcaption{margin-top:12px;font-weight:600;line-height:1.35}.ca span{display:block;font-weight:400;color:var(--p)}
-</style>
-<section class="se tr" id="trabajos"><div class="in c"><h2 class="r">Rostros que he tenido el gusto de maquillar</h2><div class="fl"><button id="pv" aria-label="Trabajo anterior">←</button><button id="nx" aria-label="Trabajo siguiente">→</button></div></div><div class="ca" id="ca" tabindex="0" aria-label="Galería de trabajos"></div></section>
-
-<style>
-.re{background:var(--p)}
+.re{background:var(--p)}.re .in>p{margin-top:16px;font-size:19px}
+.li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px}.li b{margin-right:6px}.li button{min-height:44px;padding:6px 18px;border:0;border-radius:99px;background:var(--b);color:#fff;font-weight:600}
 .bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
 .bk fieldset{border:0;padding:0;margin:0 0 30px}.bk legend{font:24px "Yeseva One",serif;padding:0;margin-bottom:14px}
 .op{display:flex;flex-wrap:wrap;gap:10px}.op button{min-height:46px;padding:8px 18px;border-radius:99px;border:1.5px solid var(--k);background:none;font-weight:500}.op button:hover{background:#fff8}.op button[aria-pressed=true]{background:var(--k);color:#fff}
@@ -110,6 +155,7 @@ nav a{white-space:nowrap}nav .m{font:22px "Yeseva One",serif;margin-right:auto}n
 @media(max-width:860px){.bk{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.fm{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="se re" id="reservar"><div class="in"><h2 id="rt">Reserva tu fecha</h2><p id="rs">Ves mi agenda real de días libres. Eliges, me llega tu solicitud y te la confirmo por WhatsApp.</p>
+<div class="li" id="sab"></div>
 <form class="bk" id="bk" novalidate>
 <div><fieldset><legend>¿Qué celebramos?</legend><div class="op" id="os"></div><div class="pe"><span>Personas a maquillar</span><button type="button" id="me" aria-label="Una persona menos">−</button><output id="pn">1</output><button type="button" id="ma" aria-label="Una persona más">+</button></div></fieldset>
 <div class="cal" id="cc"></div></div>
@@ -118,21 +164,28 @@ nav a{white-space:nowrap}nav .m{font:22px "Yeseva One",serif;margin-right:auto}n
 <div class="su" id="su" aria-live="polite"></div><p class="er" id="er" role="alert"></p><button class="bt" id="go">Enviar solicitud</button></div>
 </form><div class="ok" id="ok" hidden></div></div></section>
 
+
 <style>
-.te{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}.te img{aspect-ratio:4/5;border-radius:6px;object-position:50% 20%}
-.te blockquote{margin:28px 0 0;padding:0}.te blockquote p{font-size:clamp(19px,2.2vw,24px);line-height:1.45}.te blockquote+blockquote{border-top:2px solid var(--p);padding-top:26px}
-.so{background:var(--b);color:#fff}.so .te{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.so p{margin-top:18px}.so ul{list-style:none;margin:28px 0 0;padding:0;font-weight:500}.so li{border-top:1px solid #fff6;padding-block:12px}
-footer{background:var(--k);color:#fff;padding-block:64px}footer .in{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center}footer h2{flex:1 1 380px}footer a:not(.bt){display:block;padding-block:6px}
-@media(max-width:760px){.te,.so .te{grid-template-columns:minmax(0,1fr)}.te img{aspect-ratio:1}}
+.sm{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}.sm>img{aspect-ratio:1;border-radius:4px}
+.sm p{margin-top:18px;font-size:19px}.fr{list-style:none;margin:34px 0 0;padding:0}.fr li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;border-top:1.5px solid var(--p);padding-block:18px}.fr b{font:22px "Yeseva One",serif;color:var(--b)}
+.mk{background:var(--b);color:#fff}.mk .sm{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}.mk .sm>img{aspect-ratio:1}.mk ul{list-style:none;margin:32px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 28px;font:clamp(24px,3vw,36px)/1.25 "Yeseva One",serif}.mk li{color:#f7dfd0}
+.pr details{border-top:1.5px solid var(--k)}.pr details:last-child{border-bottom:1.5px solid var(--k)}.pr summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding-block:22px;font:clamp(20px,2.2vw,27px)/1.25 "Yeseva One",serif}.pr summary::-webkit-details-marker{display:none}.pr summary::after{content:"";flex:none;width:22px;height:22px;background:var(--b);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);transition:transform .4s}.pr [open] summary::after{transform:rotate(135deg) scale(1.3)}.pr details p{padding-bottom:26px;font-size:18px}
+.pg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+footer{background:var(--k);color:#fff;padding-block:clamp(72px,9vw,120px) 100px}footer h2{font-size:clamp(44px,8vw,108px);max-width:11ch}footer .bs{margin:34px 0 56px}footer .d{display:flex;flex-wrap:wrap;gap:10px 40px;border-top:1px solid #fff4;padding-top:24px}footer .d a,footer .d span{padding-block:8px}
+#wa{position:fixed;right:18px;bottom:18px;z-index:8;width:60px;height:60px;border-radius:50%;background:#1f8f4d;display:grid;place-items:center;box-shadow:0 6px 20px #14110f55;transition:transform .25s,opacity .25s}#wa:hover{transform:scale(1.08)}#wa.no-ver{opacity:0;transform:scale(.6);pointer-events:none;visibility:hidden}#wa svg{width:30px;height:30px}
+@media(max-width:860px){.sm,.mk .sm,.pg{grid-template-columns:minmax(0,1fr)}.sm>img{aspect-ratio:1}}@media(max-width:480px){.fr li{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
-<section class="se"><div class="in te"><img class="r" src="img/clienta.jpg" alt="Clienta sonriente con aretes dorados" loading="lazy"><div class="r"><h2>Palabritas de mis clientitas</h2><blockquote><p>“Amiga, encantada con tu trabajo, lo haces excelente, con mucha paciencia, muy lindo. No dejaban de decirme que me veía muy guapa.”</p></blockquote><blockquote><p>“¡No llovió! ¡Decretamos muy bien! Hasta las 5 a. m. Y el maquillaje, intacto.”</p></blockquote></div></div></section>
-<section class="se so"><div class="in te"><div class="r"><h2>Maquillar es tocar corazones con color</h2><p>Hola, soy Inguebor. Para mí el maquillaje va más allá de lo visible: es transformar, resaltar e inspirar. Algunas fueron mis novias un día y hoy regresan para cada fiesta.</p><ul><li>Certificada en Perú, Brasil y Bolivia</li><li>MAC, NARS, Laura Mercier, Huda Beauty, NYX y Luis Torres Beauty en mi maletín</li><li>Voy a tu casa en Piura y Castilla, y viajo a las playas de Piura y Zorritos</li></ul></div><img class="r" src="img/trabajo.jpg" alt="Inguebor aplicando sombra a una clienta" loading="lazy"></div></section>
+<section class="se" id="sobremi"><div class="in sm"><img class="w" src="img/hero.jpg" alt="Inguebor Jiménez maquillando a una modelo" loading="lazy"><div><h2>Maquillar es tocar corazones con color</h2><p>Hola, soy Inguebor. Para mí el maquillaje va más allá de lo visible: es transformar, resaltar e inspirar.</p><p>Amo conectar con mis clientas desde el primer momento. Algunas fueron mis novias un día y hoy regresan para cada fiesta.</p>
+<ul class="fr"><li><b>3 países</b><span>Maquilladora certificada en Perú, Brasil y Bolivia</span></li><li><b>2024</b><span>Master class con Adrián Zúñiga, Emprendedores de la Belleza, Piura</span></li><li><b>2024</b><span>Curso VIP de perfeccionamiento con @ijuarezbeauty</span></li></ul></div></div></section>
+<section class="se mk"><div class="in sm"><div><h2>En mi maletín</h2><p>Productos de alta gama, mis grandes aliados para dejarte con un maquillaje súper duradero.</p><ul><li>MAC</li><li>NARS</li><li>Laura Mercier</li><li>Huda Beauty</li><li>NYX</li><li>Luis Torres Beauty</li></ul></div><img class="w" src="img/maletin.jpg" alt="Maletín de maquillaje profesional abierto" loading="lazy"></div></section>
+<section class="se pr" id="preguntas"><div class="in pg"><h2>Lo que más me preguntan</h2><div id="fq"></div></div></section>
 <div class="leo"></div>
-<footer><div class="in"><h2>¿Deseas verte así de linda?</h2><div><a href="https://wa.me/51981513669">WhatsApp 981 513 669</a><a href="https://www.instagram.com/ingueborjimenez.makeup/">@ingueborjimenez.makeup</a></div><a class="bt" href="#reservar">Reservar mi fecha</a></div></footer>
+<footer><div class="in"><h2>¿Deseas verte así de linda?</h2><div class="bs"><a class="bt s" href="#reservar">Reservar mi fecha</a><a class="bt o" href="https://wa.me/51981513669">Escribirme por WhatsApp</a></div><div class="d"><span>Piura, Perú</span><a href="https://wa.me/51981513669">981 513 669</a><a href="https://www.instagram.com/ingueborjimenez.makeup/">@ingueborjimenez.makeup</a></div></div></footer>
+<a id="wa" href="https://wa.me/51981513669" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.4 18.700z"/><path d="M8.500 11h7M8.500 14h4" stroke-linecap="round"/></svg></a>
 </main>
 
 <style>
-#age{padding-block:44px 80px;min-height:80vh}
+#age{padding-block:124px 80px;min-height:80vh}
 .ah{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}.ah p{margin-top:10px}
 .ag{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:32px;align-items:start}
 .pa{background:#fff;border-radius:8px;padding:clamp(16px,2.4vw,26px)}.pa+.pa{margin-top:20px}.pa>h3{margin-bottom:12px}
@@ -152,18 +205,35 @@ footer{background:var(--k);color:#fff;padding-block:64px}footer .in{display:flex
 
 <script>
 {
-const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const TEL='51981513669'
 // Duración por persona en minutos: ajustar con Inguebor
 const SV=[
 ['novia','Novia','Preboda, boda y familia. En la ciudad o en la playa.',180,'novia','50% 20%'],
-['social','Social','Fiestas, graduaciones y cenas. Con peinado y a domicilio.',90,'ondas','50% 20%'],
+['social','Social','Fiestas, graduaciones y cenas. Con peinado y a domicilio.',90,'ondas','50% 15%'],
 ['quince','Quinceañera','Look de princesa o con la temática que ella sueña.',120,'ramo','50% 50%'],
 ['madura','Piel madura','Looks sutiles, acordes a tu piel y a tu edad.',90,'madura','50% 30%'],
 ['reina','Reinas y certámenes','Fotos oficiales, traje típico, gala y coronación.',120,'miss','60% 0%'],
 ['compe','Competencia','Ojos intensos, glitter y pedrería para la tarima.',120,'compe','50% 30%']]
 const sv=k=>SV.find(s=>s[0]===k)||['bloq','Horas bloqueadas','',0]
-const GA=[['playa','Novia en la playa','Retoques antes de la ceremonia'],['miss','Rita Zuazo','Miss Piura 2021, fotos para el Miss Perú'],['labios','Novia en Zorritos','Labios rojos y piel luminosa'],['kiara','Kiara Lozano','Cantante de Corazón Serrano'],['perlas','Soft glam','Maquillaje de novia'],['color','Color para brillar','Tonos menta y lila']]
+// foto, título, detalle, filtro, ancho y alto
+const GA=[
+['novia','Novia en la playa','Soft glam a la orilla del mar','Novias',931,929],
+['corona','Rita Zuazo','Miss Piura 2021, fotos oficiales para el Miss Perú','Certámenes',931,929],
+['ondas','Maquillaje y peinado','Ondas y labios rosados','Social',630,677],
+['labios','Novia en Zorritos','Labios rojos y piel luminosa','Novias',636,756],
+['kiara','Kiara Lozano','Cantante de Corazón Serrano','Social',931,929],
+['perlas','Soft glam con perlas','Maquillaje de novia','Novias',630,798],
+['traje','Traje típico','Maquillaje para el gran escenario','Certámenes',552,702],
+['testigo','Testigo de boda','Look de noche','Social',881,1172],
+['bata','Antes del sí','','Novias',308,574],
+['compe','Competencia','Glitter y pedrería','Certámenes',542,442],
+['iglesia','Boda en la iglesia','','Novias',931,929],
+['madura','Piel madura','Un look sutil que ilumina','Social',720,895],
+['color','Color para brillar','Tonos menta y lila','Social',630,462],
+['playa','Últimos retoques','Antes de la ceremonia','Novias',924,922]]
+const HP=[['novia','Novias','22% 30%'],['corona','Certámenes','55% 30%'],['kiara','Eventos','52% 30%'],['trabajo','A domicilio','60% 50%']]
+const FQ=[['¿Vas a domicilio?','Sí. Atiendo en Piura y Castilla en la comodidad de tu casa, y también viajo a otras zonas de la región.'],['¿Viajas para bodas en la playa?','Sí. He acompañado a novias en las playas de Piura y en Zorritos, Tumbes.'],['¿Incluye peinado?','Sí. Puedo hacerte maquillaje y peinado en un solo servicio, para que solo pienses en disfrutar.'],['¿Con cuánta anticipación reservo?','Lo antes posible, sobre todo si tu evento es un sábado. En el calendario ves los días que me quedan.'],['¿Haces quinceañeras con temática?','Sí. Gótica, de cuento o de color: creo el look según lo que ella sueña.'],['¿Maquillas a mi mamá y a mi suegra?','Claro. Al reservar, indica cuántas personas son y calculo el tiempo para todas.'],['¿Cómo sé que mi fecha quedó separada?','Me llega tu solicitud y te confirmo por WhatsApp, junto con el precio.']]
 const D=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','setiembre','octubre','noviembre','diciembre']
 const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),dt=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)}
 const plus=n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d}
@@ -189,13 +259,20 @@ const dur=sv(svc)[3]*n,ot=S.bk.filter(b=>b.date===date&&b.status!=='no'),r=[]
 for(let t=w.from+dur;t<=w.to;t+=30)if(ot.every(b=>t+VIAJE<=ini(b)||t-dur>=fin(b)+VIAJE))r.push(t)
 return r}
 // ---------- web ----------
-$('sv').innerHTML=SV.map((s,i)=>`<button type="button" class="r" style="--d:${i%3*.1}s" data-s="${s[0]}"><img src="img/${s[4]}.jpg" alt="" loading="lazy" style="object-position:${s[5]}"><div><h3>${s[1]}</h3><p>${s[2]}</p><em>Ver días libres</em></div></button>`).join('')
-$('ca').innerHTML=GA.map(g=>`<figure><img src="img/${g[0]}.jpg" alt="${g[1]}" loading="lazy" style="object-position:50% 20%"><figcaption>${g[1]}<span>${g[2]}</span></figcaption></figure>`).join('')
-const mv=d=>$('ca').scrollBy({left:d*398,behavior:'smooth'})
-$('pv').onclick=()=>mv(-1);$('nx').onclick=()=>mv(1)
-$('ca').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();mv(d)}}
+$('sv').innerHTML=SV.slice(1).map((s,i)=>`<button type="button" class="w" style="--d:${i%3*.12}s" data-r="${s[0]}"><img src="img/${s[4]}.jpg" alt="" loading="lazy" style="object-position:${s[5]}"><div><h3>${s[1]}</h3><p>${s[2]}</p><em>Ver días libres</em></div></button>`).join('')
+$('fq').innerHTML=FQ.map(q=>`<details name="fq"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')
+$('mq').innerHTML=['Certificada en Perú, Brasil y Bolivia','Maquillaje y peinado','A domicilio','Novias en la playa','Miss Piura 2021'].concat(['Certificada en Perú, Brasil y Bolivia','Maquillaje y peinado','A domicilio','Novias en la playa','Miss Piura 2021']).map(t=>`<span>${t}</span>`).join('')
 const ir=id=>$(id).scrollIntoView()
-$('sv').onclick=e=>{const b=e.target.closest('button');if(b){F.svc=b.dataset.s;nuevo();draw();ir('reservar')}}
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{F.svc=b.dataset.r;F.manual=false;nuevo();draw();ir('reservar')})
+let filtro='Todas',vis=GA,lu=0
+const galeria=()=>{vis=GA.filter(g=>filtro==='Todas'||g[3]===filtro)
+$('fi').innerHTML=['Todas','Novias','Social','Certámenes'].map(f=>`<button data-f="${f}" aria-pressed="${f===filtro}">${f}</button>`).join('')
+$('ga').innerHTML=vis.map((g,i)=>`<button data-i="${i}" aria-label="Ampliar: ${g[1]}"><img src="img/${g[0]}.jpg" alt="${g[1]}" loading="lazy" width="${g[4]}" height="${g[5]}" style="height:auto"><span>${g[1]}</span></button>`).join('')}
+$('fi').onclick=e=>{const f=e.target.dataset.f;if(!f)return;filtro=f;const go=()=>{galeria();$('fi').querySelector(`[data-f="${f}"]`).focus({preventScroll:true})};document.startViewTransition&&!rm?document.startViewTransition(go):go()}
+const foto=i=>{lu=(i+vis.length)%vis.length;const g=vis[lu];$('li').src=`img/${g[0]}.jpg`;$('li').alt=g[1];$('lp').textContent=g[1]+(g[2]?'. '+g[2]:'')}
+$('ga').onclick=e=>{const b=e.target.closest('button');if(b){foto(+b.dataset.i);$('lb').showModal()}}
+$('l0').onclick=()=>foto(lu-1);$('l1').onclick=()=>foto(lu+1);$('lx').onclick=()=>$('lb').close()
+$('lb').onclick=e=>{if(e.target===$('lb'))$('lb').close()};$('lb').onkeydown=e=>{if(e.key==='ArrowLeft')foto(lu-1);if(e.key==='ArrowRight')foto(lu+1)}
 const cabeza=(t,a,z)=>`<div class="h"><button type="button" data-m="-1" aria-label="Mes anterior"${a?' disabled':''}>←</button><h3>${t}</h3><button type="button" data-m="1" aria-label="Mes siguiente"${z?' disabled':''}>→</button></div>`
 const grilla=(k,cel)=>{const h=new Date(),a=new Date(h.getFullYear(),h.getMonth()+k,1),n=new Date(a.getFullYear(),a.getMonth()+1,0).getDate()
 return[M[a.getMonth()]+' '+a.getFullYear(),'<div class="gr">'+['lu','ma','mi','ju','vi','sá','do'].map(x=>`<small>${x}</small>`).join('')+'<i></i>'.repeat((a.getDay()+6)%7)+Array.from({length:n},(_,i)=>cel(iso(new Date(a.getFullYear(),a.getMonth(),i+1)),i+1)).join('')+'</div>']}
@@ -208,7 +285,7 @@ const[t,g]=grilla(mes,(d,i)=>{const l=libres(d).length;return`<button type="butt
 $('cc').innerHTML=cabeza(t,mes===0,mes===8)+g+'<p class="ley">Subrayado en rojo: quedan pocas horas. Tachado: no disponible.</p>'
 $('hl').textContent=F.date?'¿A qué hora debes estar lista?':'Primero elige un día'
 $('oh').innerHTML=F.date?hs.map(h=>`<button type="button" data-h="${h}" aria-pressed="${h===F.ready}">${hr(h)}</button>`).join(''):'<p>Aquí verás solo las horas que tengo libres.</p>'
-$('su').innerHTML=F.date?`<h3>${largo(F.date).replace(/^./,c=>c.toUpperCase())}</h3><p>${s[1]}, ${F.n} ${F.n>1?'personas':'persona'}${F.ready?`<br>Empezamos ${hr(F.ready-dur)} y estás lista ${hr(F.ready)}`:''}<br>El precio te lo confirmo por WhatsApp</p>`:`<h3>${s[1]}</h3><p>Dura cerca de ${dur/60} h para ${F.n} ${F.n>1?'personas':'persona'}</p>`
+$('su').innerHTML=F.date?`<h3>${largo(F.date).replace(/^./,c=>c.toUpperCase())}</h3><p>${s[1]}, ${F.n} ${F.n>1?'personas':'persona'}${F.ready?`<br>Empezamos ${hr(F.ready-dur)} y estás lista ${hr(F.ready)}`:''}<br>El precio te lo confirmo por WhatsApp</p>`:`<h3>${s[1]}</h3><p>Dura cerca de ${Math.floor(dur/60)} h${dur%60?' 30 min':''} para ${F.n} ${F.n>1?'personas':'persona'}</p>`
 $('rt').textContent=F.manual?'Agregar una cita':'Reserva tu fecha'
 $('rs').textContent=F.manual?'Para las clientas que te escriben directo. Queda confirmada y esas horas se cierran en la web.':'Mira los días que tengo libres y elige el tuyo. Me llega tu solicitud y te la confirmo por WhatsApp.'
 $('go').textContent=F.manual?'Guardar en mi agenda':'Enviar solicitud'
@@ -227,7 +304,7 @@ $('er').textContent=er;if(er)return
 const b={id:'r'+Date.now(),svc:F.svc,n:F.n,date:F.date,ready:F.ready,name:v('name'),phone:ph,place:v('place'),note:v('note'),status:F.manual?'ok':'pend'}
 S.bk.push(b);save();const man=F.manual;F={svc:F.svc,n:1,date:'',ready:0,manual:false};for(const k of['name','phone','place','note'])$('f-'+k).value=''
 draw();if(man){ad=b.date;am=mesDe(ad);location.hash='agenda';aviso('Cita guardada');return}
-$('bk').hidden=true;$('ok').hidden=false
+$('bk').hidden=true;$('ok').hidden=false;estallido()
 $('ok').innerHTML=`<h3 style="font-size:clamp(30px,5vw,46px)">Listo, ${esc(b.name.split(' ')[0])}. Aparté tu hora.</h3><svg viewBox="0 0 320 40" aria-hidden="true"><path d="M6 24C60 8 96 34 150 20S250 10 314 22" fill="none" stroke="#A81E45" stroke-width="11" stroke-linecap="round"/></svg><p>${largo(b.date).replace(/^./,c=>c.toUpperCase())}, lista a las ${hr(b.ready)} Mándame el detalle por WhatsApp y te confirmo.</p><div class="bs"><a class="bt" href="${wa(TEL,`Hola Inguebor, soy ${b.name}. Acabo de reservar en tu web: ${sv(b.svc)[1]} para ${b.n}, el ${largo(b.date)}, lista a las ${hr(b.ready)}, en ${b.place}.${b.note?' '+b.note:''}`)}">Enviar por WhatsApp</a><a class="bt o" href="#agenda">Ver cómo le llega a Inguebor</a></div>`
 ir('reservar')}
 // ---------- agenda ----------
@@ -255,14 +332,42 @@ else if(x.a){const c=S.bk.find(q=>q.id===x.i),an=c.status;c.status=x.a;save();if
 $('dy').onchange=e=>{const x=e.target.dataset,w=S.week[x.w],id=e.target.id;if(x.k==='on')w.on=e.target.checked;else{const v=+e.target.value;if(x.k==='from'?v>=w.to:v<=w.from){agenda();return aviso('La salida debe ser después de la entrada')}w[x.k]=v}save();todo();$(id)?.focus()}
 $('mn').onclick=()=>{F.manual=true;F.date=ad>HOY&&libres(ad).length?ad:'';if(F.date)mes=am;nuevo();draw();location.hash='reservar'}
 // ---------- rutas, luz y entradas ----------
-const ruta=()=>{const a=location.hash==='#agenda';$('web').hidden=a;$('age').hidden=!a;if(a){F.manual=false;agenda();draw();scrollTo({top:0,behavior:'instant'})}else{const n=$(location.hash.slice(1));n?requestAnimationFrame(()=>n.scrollIntoView()):0}}
+const ruta=()=>{const a=location.hash==='#agenda';$('web').hidden=a;$('age').hidden=!a;menu(false);barra();if(a){F.manual=false;agenda();draw();scrollTo({top:0,behavior:'instant'})}else{const n=$(location.hash.slice(1));n?requestAnimationFrame(()=>n.scrollIntoView()):0}}
 addEventListener('hashchange',ruta)
-const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,fo=$('foto')
-const luz=(x,y)=>{fo.style.setProperty('--x',x+'%');fo.style.setProperty('--y',y+'%')}
-if(rm)fo.firstChild.style.filter='none'
-else{let vivo=true,t0;const paso=t=>{t0??=t;const k=Math.min(1,(t-t0)/2600),q=k*k*(3-2*k);luz(24+q*42,22+q*18);if(vivo&&k<1)requestAnimationFrame(paso)};setTimeout(()=>requestAnimationFrame(paso),700)
-document.querySelector('.he').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;vivo=false;const r=fo.getBoundingClientRect();luz((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100)})
-document.body.classList.add('an');const io=new IntersectionObserver(l=>l.forEach(i=>{if(i.isIntersecting){i.target.classList.add('v');io.unobserve(i.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.r').forEach(n=>io.observe(n))}
+const menu=v=>{$('ls').classList.toggle('on',v);$('mb').setAttribute('aria-expanded',v);barra()}
+$('mb').onclick=()=>menu($('mb').getAttribute('aria-expanded')!=='true')
+$('ls').onclick=e=>{if(e.target.closest('a'))menu(false)}
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+// barra de arriba, avance de lectura y reloj de la noche
+const barra=()=>{const y=scrollY,ag=!$('age').hidden;$('nav').classList.toggle('so',ag||y>80||$('ls').classList.contains('on'))
+$('wa').classList.toggle('no-ver',y<innerHeight*.7)
+$('pg').style.transform=`scaleX(${ag?0:y/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`
+if(!rm&&!ag){const n=$('noche'),q=Math.min(1,Math.max(0,(-n.getBoundingClientRect().top)/(n.offsetHeight-innerHeight)*1.15)),m=Math.round((1200+q*540)/5)*5%1440
+n.style.setProperty('--q',Math.max(0,q*1.5-.5));$('rl').textContent=hr(m)}}
+addEventListener('scroll',barra,{passive:true});addEventListener('resize',barra)
+// portada: paneles que se abren
+$('ps').innerHTML=HP.map((h,i)=>`<button type="button" data-i="${i}" aria-label="Ver foto: ${h[1]}" class="${i?'':'on'}"><img src="img/${h[0]}.jpg" alt="" style="object-position:${h[2]}"><span>${h[1]}</span></button>`).join('')
+let pi=0,pausa=rm,pt;const abre=i=>{pi=i%HP.length;[...$('ps').children].forEach((b,k)=>b.classList.toggle('on',k===pi));clearTimeout(pt);if(!pausa)pt=setTimeout(()=>abre(pi+1),5200)}
+$('ps').onclick=e=>{const b=e.target.closest('button');if(b)abre(+b.dataset.i)}
+const pz=()=>{$('pz').textContent=pausa?'▶':'❚❚';$('pz').setAttribute('aria-label',pausa?'Reproducir fotos':'Pausar fotos')}
+$('pz').onclick=()=>{pausa=!pausa;pz();abre(pi)};pz();abre(0)
+// destellos de iluminador
+const TONO=['#fff','#fbe9df','#f0b9a0','#e3cabf']
+const chispa=(c,x,y,r,a,t)=>{c.globalAlpha=a;c.fillStyle=t;c.beginPath();for(let k=0;k<8;k++){const q=k*Math.PI/4,R=k%2?r*.16:r;c.lineTo(x+Math.cos(q)*R,y+Math.sin(q)*R)}c.fill()}
+const lienzo=(cv,w,h)=>{const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;const c=cv.getContext('2d');c.scale(d,d);return c}
+if(!rm){const cv=$('gl');let c,W,H,on=true,mx=-999,my=0
+const med=()=>{W=cv.clientWidth;H=cv.clientHeight;if(W)c=lienzo(cv,W,H)};med();new ResizeObserver(med).observe(cv)
+const P=Array.from({length:innerWidth<760?44:110},()=>({x:Math.random(),y:Math.random(),r:2+Math.random()**2.4*15,f:Math.random()*6.3,v:.4+Math.random()*1.3,s:.004+Math.random()*.012,t:TONO[Math.random()*4|0]}))
+const io=new IntersectionObserver(l=>{const a=on;on=l[0].isIntersecting;if(on&&!a)requestAnimationFrame(pinta)});io.observe(cv)
+$('inicio').addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top})
+let u=0;const pinta=t=>{if(!on||document.hidden){u=0;if(on)setTimeout(()=>requestAnimationFrame(pinta),400);return}const dt=u?Math.min(.05,(t-u)/1000):0;u=t;if(c){c.clearRect(0,0,W,H)
+for(const p of P){p.y-=p.s*dt;if(p.y<-.03)p.y=1.03;const x=p.x*W+Math.sin(t/2600+p.f)*14,y=p.y*H,cer=Math.max(0,1-Math.hypot(x-mx,y-my)/190),a=Math.max(0,Math.sin(t/1000*p.v+p.f))**3;chispa(c,x,y,p.r*(1+cer*1.3),Math.min(1,a*.85+cer*.6),p.t)}}requestAnimationFrame(pinta)};requestAnimationFrame(pinta)
+document.body.classList.add('an');const iw=new IntersectionObserver(l=>l.forEach(i=>{if(i.isIntersecting){i.target.classList.add('v');iw.unobserve(i.target)}}),{rootMargin:'0px 0px -10% 0px'})
+document.querySelectorAll('.w').forEach(n=>iw.observe(n))}
+const estallido=()=>{if(rm)return;const v=document.createElement('canvas');v.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none';document.body.append(v);const c=lienzo(v,innerWidth,innerHeight)
+const Q=Array.from({length:110},()=>{const a=Math.random()*6.3,f=120+Math.random()*560;return{x:innerWidth/2,y:innerHeight*.42,a:Math.cos(a)*f,b:Math.sin(a)*f-180,r:3+Math.random()*13,t:['#a81e45','#d9a38c','#fff','#f0b9a0'][Math.random()*4|0]}});let i0
+const fr=t=>{i0??=t;const s=(t-i0)/1000;if(s>1.9)return v.remove();c.clearRect(0,0,innerWidth,innerHeight);for(const q of Q)chispa(c,q.x+q.a*s*(1-s*.22),q.y+q.b*s+260*s*s,q.r*(.6+.4*Math.sin(s*18+q.r)),Math.max(0,1-s/1.9),q.t);requestAnimationFrame(fr)};requestAnimationFrame(fr)}
+galeria()
 const CA=['name','phone','place','note'],hot=window.claude?.hot
 hot?.snapshot?.(()=>({F,mes,t:CA.map(k=>$('f-'+k).value)}))
 const start=d=>{if(d?.F){F=d.F;mes=d.mes||0;CA.forEach((k,i)=>$('f-'+k).value=d.t?.[i]||'')}draw();ruta()}
